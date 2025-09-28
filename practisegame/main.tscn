@@ -1,0 +1,194 @@
+[gd_scene load_steps=17 format=4 uid="uid://qsmxtpe0qjtx"]
+
+[ext_resource type="Texture2D" uid="uid://cio25foejkikp" path="res://images/backgroundDark.png" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://com46onxiok8p" path="res://images/sylvieOG.png" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bexpt8dhbp0fk" path="res://images/Pixel Art Bricks.jpeg" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://dempn5fq6tmrj" path="res://lantern.gd" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b4ethv3hokpbq" path="res://images/lantern.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://vfgprltlq1hx" path="res://images/whiteheart.png" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://dus6g17tvadyw" path="res://canvas_layer.gd" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://b17p7pe7qnw5x" path="res://enemy.tscn" id="8_5vw27"]
+
+[sub_resource type="Gradient" id="Gradient_7mycd"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_272bh"]
+gradient = SubResource("Gradient_7mycd")
+fill_to = Vector2(0, 0)
+
+[sub_resource type="GDScript" id="GDScript_7mycd"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"jump\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"left\", \"right\")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(226, 152)
+
+[sub_resource type="Gradient" id="Gradient_272bh"]
+offsets = PackedFloat32Array(0.00534045, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5vw27"]
+gradient = SubResource("Gradient_272bh")
+fill = 1
+fill_from = Vector2(0.527778, 0.49359)
+metadata/_snap_count = 8
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
+texture = ExtResource("3_1bvp3")
+0:0/size_in_atlas = Vector2i(16, 16)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_1bvp3"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_h2yge")
+
+[node name="Node" type="Node"]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+visible = false
+position = Vector2(0, -2)
+color = Color(0.0666667, 0.0666667, 0.0666667, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(154.5, -137)
+scale = Vector2(14.4531, 6.21875)
+texture = SubResource("GradientTexture2D_272bh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("6_272bh")
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = -0.107
+anchor_top = -0.21
+anchor_right = -0.107
+anchor_bottom = -0.21
+offset_left = -110.736
+offset_top = -163.92
+offset_right = 104.264
+offset_bottom = -125.92
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -20.0
+offset_right = 108.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="CanvasLayer/Panel/HBoxContainer"]
+z_index = 1
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_7mycd")
+expand_mode = 2
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/Panel/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_7mycd")
+expand_mode = 2
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/Panel/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_7mycd")
+expand_mode = 2
+
+[node name="Heart4" type="TextureRect" parent="CanvasLayer/Panel/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_7mycd")
+expand_mode = 2
+
+[node name="Heart5" type="TextureRect" parent="CanvasLayer/Panel/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("6_7mycd")
+expand_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 616.0
+offset_top = -528.0
+offset_right = 2536.0
+offset_bottom = 552.0
+texture = ExtResource("1_1bvp3")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(28, 5)
+script = SubResource("GDScript_7mycd")
+
+[node name="sylvie" type="Sprite2D" parent="Player"]
+position = Vector2(0.999985, 3.00001)
+scale = Vector2(3.97917, 3.54167)
+texture = ExtResource("2_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(1, -6)
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="Lantern" type="Node2D" parent="Player"]
+position = Vector2(-28, -5)
+script = ExtResource("3_lquwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Lantern"]
+position = Vector2(75, 21)
+texture = ExtResource("5_lquwl")
+
+[node name="PointLight2D" type="PointLight2D" parent="Player/Lantern"]
+position = Vector2(75, 20)
+scale = Vector2(6.61719, 4.92285)
+texture = SubResource("GradientTexture2D_5vw27")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(0.3, 0.3)
+tile_map_data = PackedByteArray("AAAHABQAAQAAAAAAAAAXABQAAQAAAAAAAAAnABQAAQAAAAAAAAD4/xQAAQAAAAAAAADo/xQAAQAAAAAAAADY/xQAAQAAAAAAAADJ/xQAAQAAAAAAAAC5/xQAAQAAAAAAAAC5/wQAAQAAAAAAAAC5//P/AQAAAAAAAAC5/+P/AQAAAAAAAAA3ABQAAQAAAAAAAABHABQAAQAAAAAAAAC5/9P/AQAAAAAAAAC5/8P/AQAAAAAAAAC5/7T/AQAAAAAAAABXABQAAQAAAAAAAABnABQAAQAAAAAAAAB3ABQAAQAAAAAAAACIABQAAQAAAAAAAADJ/7T/AQAAAAAAAADZ/7T/AQAAAAAAAADp/7T/AQAAAAAAAAD5/7T/AQAAAAAAAAAJALT/AQAAAAAAAAAZALT/AQAAAAAAAAApALT/AQAAAAAAAAA5ALT/AQAAAAAAAABJALT/AQAAAAAAAABZALT/AQAAAAAAAABpALT/AQAAAAAAAAB5ALT/AQAAAAAAAACYABQAAQAAAAAAAACoABQAAQAAAAAAAAC4ABQAAQAAAAAAAADIABQAAQAAAAAAAADYABQAAQAAAAAAAADpABQAAQAAAAAAAAD6ABQAAQAAAAAAAAALARQAAQAAAAAAAAAbARQAAQAAAAAAAAArARQAAQAAAAAAAAA7ARQAAQAAAAAAAABLARQAAQAAAAAAAABbARQAAQAAAAAAAABqARQAAQAAAAAAAAB6ARQAAQAAAAAAAACKARQAAQAAAAAAAACaARQAAQAAAAAAAACqARQAAQAAAAAAAAC6ARQAAQAAAAAAAADKARQAAQAAAAAAAADaARQAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_1bvp3")
+
+[node name="scene enemies" type="Node" parent="."]
+
+[node name="Enemy3" parent="scene enemies" instance=ExtResource("8_5vw27")]
+position = Vector2(811, -1)
+mass = 5.0
